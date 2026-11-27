@@ -1,0 +1,20 @@
+# Variables de entorno reales (secretos, clave JWT, contraseñas)
+.env
+
+# Bases de datos SQLite (incluye la base de desarrollo budgetly.db)
+*.db
+*.sqlite
+*.sqlite3
+
+# Entornos virtuales
+.venv/
+venv/
+
+# Cachés de Python y de pytest
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Artefactos de cobertura
+.coverage
+htmlcov/
