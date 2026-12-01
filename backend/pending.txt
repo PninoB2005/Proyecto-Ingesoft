@@ -1,0 +1,3 @@
+- [ ] 27. Verificar la entrega según la sección 15 de `prompt-maestro.md`
+  - [ ] 27.1 Verificar la instalación, la importación, las migraciones y la inicialización
+  - [ ] 27.2 Verificar el servidor, Swagger y los flujos HTTP

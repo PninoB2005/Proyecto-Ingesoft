@@ -1,0 +1,5 @@
+2026-11-30T21:32:30.7219095-05:00
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+325 passed, 1 warning in 70.22s (0:01:10)
