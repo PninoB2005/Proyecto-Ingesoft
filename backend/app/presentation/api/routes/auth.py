@@ -2,18 +2,32 @@
 
 from fastapi import APIRouter, Depends
 
-from app.application.dto import LoginCommand, RegisterUserCommand
+from app.application.dto import (
+    ChangePasswordCommand,
+    LoginCommand,
+    RegisterUserCommand,
+    UpdateProfileCommand,
+)
+from app.application.use_cases.auth.change_password import ChangePassword
 from app.application.use_cases.auth.login_user import LoginUser
 from app.application.use_cases.auth.register_user import RegisterUser
+from app.application.use_cases.auth.update_profile import UpdateProfile
 from app.domain.entities.user import User
 from app.presentation.api.dependencies.auth import get_current_user
-from app.presentation.api.dependencies.use_cases import get_login_user, get_register_user
+from app.presentation.api.dependencies.use_cases import (
+    get_change_password,
+    get_login_user,
+    get_register_user,
+    get_update_profile,
+)
 from app.presentation.api.openapi import error_responses
 from app.presentation.api.routing import AppRoute
 from app.presentation.schemas.auth import (
+    ChangePasswordRequest,
     LoginRequest,
     RegisterRequest,
     TokenResponse,
+    UpdateProfileRequest,
 )
 from app.presentation.schemas.users import UserResponse
 
@@ -74,3 +88,42 @@ def login(
 )
 def me(user: User = Depends(get_current_user)) -> UserResponse:
     return _user_response(user)
+
+
+@router.patch(
+    "/me",
+    summary="Actualizar el perfil propio",
+    response_model=UserResponse,
+    status_code=200,
+    responses=error_responses(400, 401, 409, 422),
+)
+def update_me(
+    body: UpdateProfileRequest,
+    user: User = Depends(get_current_user),
+    use_case: UpdateProfile = Depends(get_update_profile),
+) -> UserResponse:
+    updated = use_case.execute(
+        user, UpdateProfileCommand(name=body.name, email=body.email)
+    )
+    return _user_response(updated)
+
+
+@router.patch(
+    "/me/password",
+    summary="Cambiar la contraseña propia",
+    response_model=UserResponse,
+    status_code=200,
+    responses=error_responses(400, 401, 422),
+)
+def change_my_password(
+    body: ChangePasswordRequest,
+    user: User = Depends(get_current_user),
+    use_case: ChangePassword = Depends(get_change_password),
+) -> UserResponse:
+    updated = use_case.execute(
+        user,
+        ChangePasswordCommand(
+            current_password=body.current_password, new_password=body.new_password
+        ),
+    )
+    return _user_response(updated)

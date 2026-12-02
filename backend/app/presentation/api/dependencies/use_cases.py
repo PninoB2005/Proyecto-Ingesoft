@@ -9,7 +9,9 @@ from app.application.use_cases.auth.change_user_status import ChangeUserStatus
 from app.application.use_cases.auth.get_user import GetUser
 from app.application.use_cases.auth.list_users import ListUsers
 from app.application.use_cases.auth.login_user import LoginUser
+from app.application.use_cases.auth.change_password import ChangePassword
 from app.application.use_cases.auth.register_user import RegisterUser
+from app.application.use_cases.auth.update_profile import UpdateProfile
 from app.application.use_cases.budgets.create_budget import CreateBudget
 from app.application.use_cases.budgets.delete_budget import DeleteBudget
 from app.application.use_cases.budgets.get_budget import GetBudget
@@ -89,6 +91,21 @@ def get_change_user_status(
     uow: UnitOfWork = Depends(get_unit_of_work),
 ) -> ChangeUserStatus:
     return ChangeUserStatus(users, uow)
+
+
+def get_update_profile(
+    users=Depends(get_user_repository),
+    uow: UnitOfWork = Depends(get_unit_of_work),
+) -> UpdateProfile:
+    return UpdateProfile(users, uow)
+
+
+def get_change_password(
+    users=Depends(get_user_repository),
+    hasher: PasswordHasher = Depends(get_password_hasher),
+    uow: UnitOfWork = Depends(get_unit_of_work),
+) -> ChangePassword:
+    return ChangePassword(users, hasher, uow)
 
 
 # --- transactions ---

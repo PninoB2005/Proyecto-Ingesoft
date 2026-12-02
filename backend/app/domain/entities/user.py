@@ -154,7 +154,7 @@ class User:
         )
 
     def set_active(self, is_active: bool) -> None:
-        """Cambia el Estado_Activo, único cambio que admite un Usuario (Req 4.1).
+        """Cambia el Estado_Activo (Req 4.1).
 
         Pedir el Estado_Activo que el Usuario ya tiene lo deja idéntico
         (Req 4.2). Lanza ``DomainError`` sin cambiar el Usuario si
@@ -162,3 +162,31 @@ class User:
         """
         _check_is_active(is_active)
         self.is_active = is_active
+
+    def rename(self, name: str) -> None:
+        """Cambia el nombre del Usuario recortándolo y validándolo (Req 2.1, 2.2).
+
+        Lanza ``UserNameError`` sin cambiar el Usuario si ``name`` no es texto
+        o si el nombre recortado queda fuera de 1 a 100 caracteres.
+        """
+        self.name = User.normalize_name(name)
+
+    def change_email(self, email: Email) -> None:
+        """Cambia el Correo_Electrónico del Usuario (Req 2.3).
+
+        ``email`` debe ser un ``Email`` ya normalizado. Lanza ``EmailError``
+        sin cambiar el Usuario si no lo es.
+        """
+        if not isinstance(email, Email):
+            raise EmailError("El correo electrónico del usuario debe ser un Email.")
+        self.email = email
+
+    def set_password_hash(self, password_hash: str) -> None:
+        """Reemplaza el Hash_de_Contraseña del Usuario (Req 1.8).
+
+        El mensaje de error nunca incluye el valor recibido (Req 23.9, 38.7).
+        Lanza ``DomainError`` sin cambiar el Usuario si el hash no es un texto
+        no vacío.
+        """
+        _check_password_hash(password_hash)
+        self.password_hash = password_hash

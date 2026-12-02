@@ -49,6 +49,31 @@ class TokenResult:
     token_type: str = "bearer"
 
 
+@dataclass(frozen=True)
+class UpdateProfileCommand:
+    """Datos que el propio Usuario puede modificar de su cuenta.
+
+    Cada campo es opcional: ``None`` significa "no cambiar". El nombre y el
+    Correo_Electrónico se validan en el Dominio; cambiar a un correo ya
+    registrado por otro Usuario produce ``ConflictError``.
+    """
+
+    name: str | None = None
+    email: str | None = None
+
+
+@dataclass(frozen=True)
+class ChangePasswordCommand:
+    """Cambio de contraseña del propio Usuario.
+
+    ``current_password`` se verifica contra el Hash_de_Contraseña vigente;
+    ``new_password`` debe cumplir la política de longitud.
+    """
+
+    current_password: str
+    new_password: str
+
+
 # --- Transacciones, Presupuestos y Categorías (Req 26, 29, 31) ---
 
 

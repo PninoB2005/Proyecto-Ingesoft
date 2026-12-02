@@ -2,7 +2,7 @@
 
 ## 1. Descripción
 
-Budgetly es una API REST de finanzas personales. Permite a un usuario registrar
+Moni es una API REST de finanzas personales. Permite a un usuario registrar
 ingresos y gastos (transacciones), definir presupuestos mensuales por categoría
 y consultar su estado financiero en un dashboard. Un administrador gestiona el
 catálogo global de categorías y el estado de las cuentas de usuario.
@@ -163,6 +163,8 @@ El informe HTML queda en `backend/htmlcov/index.html`.
 | POST | `/api/v1/auth/register` | público |
 | POST | `/api/v1/auth/login` | público |
 | GET | `/api/v1/auth/me` | autenticado |
+| PATCH | `/api/v1/auth/me` | autenticado |
+| PATCH | `/api/v1/auth/me/password` | autenticado |
 | POST | `/api/v1/transactions` | autenticado |
 | GET | `/api/v1/transactions` | autenticado |
 | GET | `/api/v1/transactions/{id}` | autenticado |

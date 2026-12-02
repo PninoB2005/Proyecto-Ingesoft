@@ -42,3 +42,36 @@ class LoginRequest(BaseModel):
 class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
+
+
+class UpdateProfileRequest(BaseModel):
+    """Campos editables del propio perfil; ambos opcionales (Req 2)."""
+
+    model_config = ConfigDict(
+        extra="ignore",
+        json_schema_extra={
+            "example": {"name": "Ana Pérez", "email": "ana@example.com"}
+        },
+    )
+
+    name: str | None = None
+    email: str | None = None
+
+
+class ChangePasswordRequest(BaseModel):
+    """Cambio de contraseña del propio Usuario (Req 18.5)."""
+
+    model_config = ConfigDict(
+        extra="ignore",
+        json_schema_extra={
+            "example": {
+                "current_password": "contrasena-actual",
+                "new_password": "contrasena-nueva",
+            }
+        },
+    )
+
+    current_password: str
+    new_password: str = Field(
+        min_length=MIN_PASSWORD_LENGTH, max_length=MAX_PASSWORD_LENGTH
+    )
