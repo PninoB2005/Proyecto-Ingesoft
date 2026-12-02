@@ -3,7 +3,7 @@
 ## HU1 — Registro
 
 Como visitante, quiero registrarme con mi nombre, correo y contraseña para
-tener una cuenta en Budgetly.
+tener una cuenta en Moni.
 
 Endpoint: `POST /api/v1/auth/register`.
 
