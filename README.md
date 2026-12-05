@@ -3,7 +3,7 @@
 ## Integrantes del grupo
 
 | Integrante | Nombre | Correo | Documento |
-|---|---|---|
+|---|---|---|---|
 | Integrante 1 | Pablo Andres Niño Barreto | pninob@unal.edu.co | 1052382006 |
 
 ---
