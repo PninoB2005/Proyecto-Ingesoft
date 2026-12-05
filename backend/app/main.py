@@ -1,4 +1,5 @@
 """Composición de la aplicación FastAPI de Budgetly (DT9, Req 37.10, 49)."""
+# Verificacion de la cache de capas Docker - Laboratorio 8
 
 from fastapi import FastAPI
 

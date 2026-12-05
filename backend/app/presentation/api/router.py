@@ -1,4 +1,5 @@
-"""Router raíz con prefijo /api/v1 que agrupa los seis routers (Req 37.1)."""
+
+"""Router raíz con prefijo /api/v1 que agrupa los routers de la API."""
 
 from fastapi import APIRouter
 
@@ -12,6 +13,13 @@ from app.presentation.api.routes import (
 )
 
 api_router = APIRouter(prefix="/api/v1")
+
+# Endpoint de salud: no requiere autenticación.
+@api_router.get("/salud", tags=["salud"])
+def health_check():
+    return {"status": "ok"}
+
+
 api_router.include_router(auth.router)
 api_router.include_router(transactions.router)
 api_router.include_router(budgets.router)

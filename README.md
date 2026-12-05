@@ -66,7 +66,6 @@ Si PowerShell bloquea la activación del entorno virtual, ejecute en la sesión 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ```
-
 ## 5. Instalación
 
 Desde `backend/`:
